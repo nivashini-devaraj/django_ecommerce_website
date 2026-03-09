@@ -1,0 +1,24 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="card" style="max-width:600px;margin:auto;">
+
+    <img src="{% static product.image %}" class="product-img">
+
+    <h2>{{ product.name }}</h2>
+
+    <p>{{ product.description }}</p>
+
+    <p><strong>Price:</strong> Rs {{ product.price }}</p>
+
+    <p><strong>GST:</strong> {{ product.gst_percent }}%</p>
+
+    <p><strong>Total:</strong> Rs {{ product.price_with_gst }}</p>
+
+    <a href="{% url 'add_to_cart' product.id %}" class="btn">Add to Cart</a>
+
+</div>
+
+{% endblock %}

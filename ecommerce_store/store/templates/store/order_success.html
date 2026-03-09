@@ -1,0 +1,13 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="form-box">
+    <h2>Payment Successful</h2>
+    <p>Your order has been placed successfully.</p>
+    <p><strong>Order ID:</strong> {{ order.id }}</p>
+    <p><strong>Total Paid:</strong> Rs. {{ order.grand_total }}</p>
+
+    <a href="{% url 'download_invoice' order.id %}" class="btn">Download GST Invoice</a>
+    <a href="{% url 'my_orders' %}" class="btn">View My Orders</a>
+</div>
+{% endblock %}

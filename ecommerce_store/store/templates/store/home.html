@@ -1,0 +1,44 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+<h1 class="page-title">E-Commerce Store</h1>
+
+<div class="category-bar">
+    <a href="{% url 'home' %}" class="category-link">All</a>
+    {% for category in categories %}
+        <a href="{% url 'category_products' category.slug %}" class="category-link">{{ category.name }}</a>
+    {% endfor %}
+</div>
+
+<div class="product-grid">
+    {% for product in products %}
+        <div class="card">
+            
+            {% if user.is_authenticated %}
+
+            {% if product.id in wishlist_products %}
+                <a href="{% url 'remove_from_wishlist' product.id %}" class="wishlist-btn active">❤</a>
+                {% else %}
+                    <a href="{% url 'add_to_wishlist' product.id %}" class="wishlist-btn">❤</a>
+                {% endif %}
+
+            {% endif %}
+            <img src="{% static product.image %}" alt="{{ product.name }}" class="product-img">
+            <h3>
+                <a href="{% url 'product_detail' product.slug %}">
+                    {{ product.name }}
+                </a>
+            </h3>
+            <p>{{ product.description }}</p>
+            <p><strong>Price:</strong> Rs. {{ product.price }}</p>
+            <p><strong>GST:</strong> {{ product.gst_percent }}%</p>
+            <p><strong>Total with GST:</strong> Rs. {{ product.price_with_gst }}</p>
+            <a href="{% url 'add_to_cart' product.id %}" class="btn">Add to Cart</a>
+
+         </div>
+    {% empty %}
+        <p>No products found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

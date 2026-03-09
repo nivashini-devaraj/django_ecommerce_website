@@ -1,0 +1,45 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h2 class="page-title">Your Cart</h2>
+
+{% if cart_items %}
+<table class="table">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>GST</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+    {% for item in cart_items %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>Rs. {{ item.product.price }}</td>
+        <td>Rs. {{ item.item_gst }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>
+            <a href="{% url 'update_cart' item.product.id 'decrease' %}">➖</a>
+
+            {{ item.quantity }}
+
+            <a href="{% url 'update_cart' item.product.id 'increase' %}">➕</a>
+
+            </td>
+        <td>Rs. {{ item.item_total }}</td>
+        <td><a href="{% url 'remove_from_cart' item.product.id %}" class="btn danger">Remove</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<div class="summary-box">
+    <p><strong>Subtotal:</strong> Rs. {{ subtotal }}</p>
+    <p><strong>GST Total:</strong> Rs. {{ gst_total }}</p>
+    <p><strong>Grand Total:</strong> Rs. {{ grand_total }}</p>
+    <a href="{% url 'checkout' %}" class="btn">Proceed to Checkout</a>
+</div>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}

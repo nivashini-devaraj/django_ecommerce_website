@@ -1,0 +1,26 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2 class="page-title">My Wishlist</h2>
+
+{% if wishlist_items %}
+<div class="product-grid">
+    {% for item in wishlist_items %}
+        <div class="card">
+            <img src="{% static item.product.image %}" alt="{{ item.product.name }}" class="product-img">
+            <h3>{{ item.product.name }}</h3>
+            <p>{{ item.product.description }}</p>
+            <p><strong>Price:</strong> Rs. {{ item.product.price }}</p>
+            <p><strong>GST:</strong> {{ item.product.gst_percent }}%</p>
+            <p><strong>Total with GST:</strong> Rs. {{ item.product.price_with_gst }}</p>
+
+            <a href="{% url 'add_to_cart' item.product.id %}" class="btn">Add to Cart</a>
+            <a href="{% url 'remove_from_wishlist' item.product.id %}" class="btn danger">Remove</a>
+        </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>Your wishlist is empty.</p>
+{% endif %}
+{% endblock %}
